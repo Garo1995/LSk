@@ -5671,6 +5671,7 @@ fieldset legend {
     font-weight: 600;
     line-height: normal;
     position: relative;
+    cursor: unset;
 }
 
 .page-template-front-page .section-rooms .rooms-list a span {
