@@ -303,60 +303,71 @@
       }
     });
 
-    window.closeModal = close;
   }
 
 
-  /* ---------- Sliders ---------- */
+  /* ---------- Sliders (без библиотек: перетаскивание + плавная инерция) ---------- */
+
+  var EASE = 'cubic-bezier(.22, .61, .36, 1)';
+  var SPEED = 500;
 
   function Slider(container, options) {
-    var wrapper = qs('.swiper-wrapper', container);
-    var slides = qsa('.swiper-slide', wrapper);
     var self = this;
-
     this.container = container;
-    this.wrapper = wrapper;
-    this.slides = slides;
-    this.index = 0;
+    this.wrapper = qs('.swiper-wrapper', container);
+    this.slides = qsa('.swiper-slide', this.wrapper);
     this.options = options || {};
-    this.listeners = [];
-    this.timer = null;
+    this.index = 0;
+    this.x = 0;
 
     container.classList.add('swiper-container-initialized', 'swiper-container-horizontal');
-    wrapper.style.transitionDuration = '300ms';
+    this.wrapper.style.touchAction = 'pan-y';
+    this.wrapper.style.transitionTimingFunction = EASE;
+    qsa('img', container).forEach(function (img) { img.draggable = false; });
 
     this.resize = function () {
       var perView = typeof self.options.perView === 'function' ? self.options.perView() : (self.options.perView || 1);
       self.perView = perView;
-      var width = container.clientWidth;
-      var slideWidth = width / perView;
-      slides.forEach(function (slide) {
-        slide.style.width = slideWidth + 'px';
-      });
-      self.slideWidth = slideWidth;
-      self.maxIndex = Math.max(0, slides.length - Math.floor(perView));
-      if (self.index > self.maxIndex) {
-        self.index = self.maxIndex;
+      self.slideWidth = container.clientWidth / perView;
+      self.slides.forEach(function (slide) { slide.style.width = self.slideWidth + 'px'; });
+      if (self.options.fade) {
+        self.slides.forEach(function (slide, i) {
+          slide.style.transform = 'translate3d(' + (-i * self.slideWidth) + 'px, 0, 0)';
+          slide.style.transition = 'opacity ' + SPEED + 'ms ' + EASE;
+        });
       }
+      self.maxIndex = Math.max(0, self.slides.length - Math.floor(perView));
+      self.index = Math.min(self.index, self.maxIndex);
       self.update(true);
     };
-
     window.addEventListener('resize', this.resize);
     this.resize();
     this.enableDrag();
   }
 
-  Slider.prototype.update = function (silent) {
-    var x = -this.index * this.slideWidth;
-    this.wrapper.style.transitionDuration = silent ? '0ms' : '300ms';
+  Slider.prototype.move = function (x, duration) {
+    this.x = x;
+    this.wrapper.style.transitionDuration = duration + 'ms';
     this.wrapper.style.transform = 'translate3d(' + x + 'px, 0, 0)';
-    var active = this.options.activeIndex !== undefined ? this.options.activeIndex() : this.index;
+  };
+
+  Slider.prototype.update = function (silent) {
+    var self = this;
+    if (this.options.fade) {
+      this.slides.forEach(function (slide, i) {
+        if (silent) { slide.style.transition = 'none'; }
+        slide.style.opacity = i === self.index ? 1 : 0;
+        slide.style.pointerEvents = i === self.index ? 'auto' : 'none';
+        if (silent) { void slide.offsetWidth; slide.style.transition = 'opacity ' + SPEED + 'ms ' + EASE; }
+      });
+    } else {
+      this.move(-this.index * this.slideWidth, silent ? 0 : SPEED);
+    }
+    var active = this.options.activeIndex ? this.options.activeIndex() : this.index;
     this.slides.forEach(function (slide, i) {
       slide.classList.toggle('swiper-slide-active', i === active);
     });
-    if (this.options.onChange) {
-      this.options.onChange(this.index, this);
-    }
+    if (this.options.onChange) { this.options.onChange(this.index, this); }
   };
 
   Slider.prototype.slideTo = function (index, silent) {
@@ -365,11 +376,7 @@
   };
 
   Slider.prototype.next = function () {
-    if (this.options.loop && this.index >= this.maxIndex) {
-      this.slideTo(0);
-    } else {
-      this.slideTo(this.index + 1);
-    }
+    this.slideTo(this.options.loop && this.index >= this.maxIndex ? 0 : this.index + 1);
   };
 
   Slider.prototype.prev = function () {
@@ -377,53 +384,66 @@
   };
 
   Slider.prototype.enableDrag = function () {
+    if (this.options.fade) { return; }
     var self = this;
-    var startX = 0;
-    var startY = 0;
-    var dragging = false;
-    var moved = false;
+    var startX, startY, startPos, lastX, lastT, velocity, id = null, dragging = false, suppressClick = false;
 
-    this.container.addEventListener('touchstart', function (e) {
-      startX = e.touches[0].clientX;
-      startY = e.touches[0].clientY;
-      dragging = true;
-      moved = false;
-    }, {passive: true});
-
-    this.container.addEventListener('touchmove', function (e) {
-      if (!dragging) {
-        return;
-      }
-      var dx = e.touches[0].clientX - startX;
-      var dy = e.touches[0].clientY - startY;
-      if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 10) {
-        moved = true;
-      }
-    }, {passive: true});
-
-    this.container.addEventListener('touchend', function (e) {
-      if (!dragging) {
-        return;
-      }
+    this.container.addEventListener('pointerdown', function (e) {
+      if (e.pointerType === 'mouse' && e.button !== 0) { return; }
+      id = e.pointerId;
+      startX = lastX = e.clientX;
+      startY = e.clientY;
+      startPos = self.x;
+      lastT = e.timeStamp;
+      velocity = 0;
       dragging = false;
-      var dx = e.changedTouches[0].clientX - startX;
-      if (moved && Math.abs(dx) > 40) {
-        if (dx < 0) {
-          self.next();
-        } else {
-          self.prev();
-        }
-      }
     });
+
+    this.container.addEventListener('pointermove', function (e) {
+      if (id !== e.pointerId) { return; }
+      var dx = e.clientX - startX;
+      if (!dragging) {
+        if (Math.abs(dx) < 6 || Math.abs(dx) < Math.abs(e.clientY - startY)) { return; }
+        dragging = true;
+        try { self.container.setPointerCapture(id); } catch (err) {}
+      }
+      var dt = e.timeStamp - lastT;
+      if (dt > 0) { velocity = (e.clientX - lastX) / dt; }
+      lastX = e.clientX;
+      lastT = e.timeStamp;
+      var min = -self.maxIndex * self.slideWidth;
+      var pos = startPos + dx;
+      if (pos > 0) { pos *= 0.35; }                       // «резинка» на краях
+      else if (pos < min) { pos = min + (pos - min) * 0.35; }
+      self.move(pos, 0);
+    });
+
+    function end(e) {
+      if (id !== e.pointerId) { return; }
+      id = null;
+      if (!dragging) { return; }
+      dragging = false;
+      suppressClick = true;
+      setTimeout(function () { suppressClick = false; }, 0);
+      var target = Math.round(-self.x / self.slideWidth);
+      if (Math.abs(velocity) > 0.3) { target = self.index + (velocity < 0 ? 1 : -1); }
+      self.slideTo(target);
+    }
+    this.container.addEventListener('pointerup', end);
+    this.container.addEventListener('pointercancel', end);
+
+    // после перетаскивания не считаем отпускание кликом
+    this.container.addEventListener('click', function (e) {
+      if (suppressClick) { e.stopPropagation(); e.preventDefault(); }
+    }, true);
   };
 
   function initHeroSlider() {
     var container = qs('#subtitle-slider');
-    if (!container) {
-      return;
-    }
+    if (!container) { return; }
     var pagination = qs('.swiper-pagination', container);
     var bullets = [];
+    var timer = null;
 
     var slider = new Slider(container, {
       perView: 1,
@@ -435,140 +455,97 @@
       }
     });
 
+    function restart() {
+      clearInterval(timer);
+      timer = setInterval(function () { slider.next(); }, 4000);
+    }
+
     if (pagination) {
       pagination.classList.add('swiper-pagination-clickable', 'swiper-pagination-bullets');
       slider.slides.forEach(function (slide, i) {
         var bullet = doc.createElement('span');
         bullet.className = 'swiper-pagination-bullet';
-        bullet.addEventListener('click', function () {
-          slider.slideTo(i);
-          restart();
-        });
+        bullet.addEventListener('click', function () { slider.slideTo(i); restart(); });
         pagination.appendChild(bullet);
         bullets.push(bullet);
       });
       slider.update(true);
     }
-
-    function restart() {
-      clearInterval(slider.timer);
-      slider.timer = setInterval(function () {
-        slider.next();
-      }, 4000);
-    }
-
+    container.addEventListener('pointerdown', restart);
     restart();
   }
 
   function initClientsSliders() {
     var logosBox = qs('#clients-logo-list');
     var listBox = qs('#clients-list');
-    if (!logosBox || !listBox) {
-      return;
-    }
+    if (!logosBox || !listBox) { return; }
 
     var list;
-    var logos;
-
-    logos = new Slider(logosBox, {
+    var logos = new Slider(logosBox, {
       perView: function () {
         var w = window.innerWidth;
-        if (w < 576) {
-          return 2.5;
-        }
-        if (w < 992) {
-          return 4;
-        }
-        return 6;
+        return w < 576 ? 2.5 : (w < 992 ? 4 : 6);
       },
-      activeIndex: function () {
-        return list ? list.index : 0;
-      }
+      activeIndex: function () { return list ? list.index : 0; }
     });
 
     list = new Slider(listBox, {
       perView: 1,
+      fade: true,
       onChange: function (index, self) {
         logos.slides.forEach(function (slide, i) {
           slide.classList.toggle('swiper-slide-thumb-active', i === index);
         });
-        qsa('.swiper-clients-button-prev', listBox).forEach(function (button) {
-          button.classList.toggle('swiper-button-disabled', index === 0);
+        qsa('.swiper-clients-button-prev', listBox).forEach(function (b) {
+          b.classList.toggle('swiper-button-disabled', index === 0);
         });
-        qsa('.swiper-clients-button-next', listBox).forEach(function (button) {
-          button.classList.toggle('swiper-button-disabled', index === self.maxIndex);
+        qsa('.swiper-clients-button-next', listBox).forEach(function (b) {
+          b.classList.toggle('swiper-button-disabled', index === self.maxIndex);
         });
         if (logos.maxIndex > 0) {
-          var offset = Math.max(0, Math.min(logos.maxIndex, index - Math.floor(logos.perView / 2)));
-          logos.slideTo(offset);
+          logos.slideTo(index - Math.floor(logos.perView / 2));
         }
       }
     });
 
     logos.slides.forEach(function (slide, i) {
-      slide.addEventListener('click', function () {
-        list.slideTo(i);
-      });
+      slide.addEventListener('click', function () { list.slideTo(i); });
     });
 
     listBox.addEventListener('click', function (e) {
-      if (e.target.closest('.swiper-clients-button-next')) {
-        list.next();
-      } else if (e.target.closest('.swiper-clients-button-prev')) {
-        list.prev();
-      }
+      if (e.target.closest('.swiper-clients-button-next')) { list.next(); }
+      else if (e.target.closest('.swiper-clients-button-prev')) { list.prev(); }
     });
-
     list.update(true);
   }
 
 
-  /* ---------- Phone mask +7 and forms ---------- */
+  /* ---------- Телефон (+7 (XXX) XXX-XX-XX) и формы ---------- */
 
-  var PHONE_MIN_POS = 4;
+  var PREFIX = '+7';
+  var PHONE_MIN_POS = 4; // длина «+7 (»
 
   function nationalDigits(raw) {
     var digits = raw.replace(/\D/g, '');
-    var stripped = false;
-    if (digits.charAt(0) === '7' || digits.charAt(0) === '8') {
-      digits = digits.slice(1);
-      stripped = true;
-    }
-    return {digits: digits.slice(0, 10), stripped: stripped};
+    if (digits.charAt(0) === '7' || digits.charAt(0) === '8') { digits = digits.slice(1); }
+    return digits.slice(0, 10);
   }
 
   function formatPhone(d) {
-    var out = '+7';
-    if (d.length > 0) {
-      out += ' (' + d.slice(0, 3);
-    }
-    if (d.length >= 3) {
-      out += ')';
-    }
-    if (d.length > 3) {
-      out += ' ' + d.slice(3, 6);
-    }
-    if (d.length > 6) {
-      out += '-' + d.slice(6, 8);
-    }
-    if (d.length > 8) {
-      out += '-' + d.slice(8, 10);
-    }
+    var out = PREFIX;
+    if (d.length > 0) { out += ' (' + d.slice(0, 3); }
+    if (d.length >= 3) { out += ')'; }
+    if (d.length > 3) { out += ' ' + d.slice(3, 6); }
+    if (d.length > 6) { out += '-' + d.slice(6, 8); }
+    if (d.length > 8) { out += '-' + d.slice(8, 10); }
     return out;
   }
 
   function caretFor(value, digitsBefore) {
-    if (digitsBefore <= 0) {
-      return Math.min(value.length, PHONE_MIN_POS);
-    }
+    if (digitsBefore <= 0) { return Math.min(value.length, PHONE_MIN_POS); }
     var seen = 0;
-    for (var i = 0; i < value.length; i++) {
-      if (i >= 2 && /\d/.test(value.charAt(i))) {
-        seen++;
-        if (seen === digitsBefore) {
-          return i + 1;
-        }
-      }
+    for (var i = PREFIX.length; i < value.length; i++) {
+      if (/\d/.test(value.charAt(i)) && ++seen === digitsBefore) { return i + 1; }
     }
     return value.length;
   }
@@ -577,74 +554,49 @@
     input.setAttribute('inputmode', 'tel');
     input.setAttribute('autocomplete', 'tel');
     input.setAttribute('maxlength', '18');
-    input.setAttribute('placeholder', '+7 (___) ___-__-__');
+    input.setAttribute('placeholder', PREFIX + ' (___) ___-__-__');
 
-    function apply() {
+    input.addEventListener('input', function () {
       var raw = input.value;
       var pos = input.selectionStart === null ? raw.length : input.selectionStart;
-      var before = nationalDigits(raw.slice(0, pos));
-      var all = nationalDigits(raw);
-      var digitsBefore = Math.min(before.digits.length, all.digits.length);
-      if (all.digits.length === 0 && raw.replace(/\D/g, '') === '') {
-        input.value = '';
-        return;
-      }
-      var formatted = formatPhone(all.digits);
+      var digitsBefore = Math.min(nationalDigits(raw.slice(0, pos)).length, nationalDigits(raw).length);
+      var formatted = formatPhone(nationalDigits(raw));
       input.value = formatted;
-      var caret = caretFor(formatted, digitsBefore);
       if (doc.activeElement === input) {
+        var caret = caretFor(formatted, digitsBefore);
         input.setSelectionRange(caret, caret);
       }
-    }
-
-    input.addEventListener('input', apply);
+    });
 
     input.addEventListener('focus', function () {
       if (input.value === '') {
-        input.value = '+7 (';
-        setTimeout(function () {
-          input.setSelectionRange(input.value.length, input.value.length);
-        }, 0);
+        input.value = PREFIX + ' (';
+        setTimeout(function () { input.setSelectionRange(input.value.length, input.value.length); }, 0);
       }
     });
 
     input.addEventListener('blur', function () {
-      if (nationalDigits(input.value).digits.length === 0) {
-        input.value = '';
-      }
+      if (nationalDigits(input.value).length === 0) { input.value = ''; }
     });
 
     input.addEventListener('keydown', function (e) {
-      if (e.key !== 'Backspace' || input.selectionStart !== input.selectionEnd) {
-        return;
-      }
+      if (e.key !== 'Backspace' || input.selectionStart !== input.selectionEnd) { return; }
       var pos = input.selectionStart;
-      var start = pos;
-      while (pos > PHONE_MIN_POS && !/\d/.test(input.value.charAt(pos - 1))) {
-        pos--;
-      }
+      while (pos > PHONE_MIN_POS && !/\d/.test(input.value.charAt(pos - 1))) { pos--; }
       if (pos <= PHONE_MIN_POS) {
-        if (nationalDigits(input.value).digits.length === 0) {
-          return;
-        }
         e.preventDefault();
         input.setSelectionRange(PHONE_MIN_POS, PHONE_MIN_POS);
-        return;
-      }
-      if (pos !== start) {
+      } else if (pos !== input.selectionStart) {
         input.setSelectionRange(pos, pos);
       }
     });
 
     input.addEventListener('paste', function (e) {
       var text = (e.clipboardData || window.clipboardData).getData('text');
-      if (!text) {
-        return;
-      }
+      if (!text) { return; }
       e.preventDefault();
-      var d = nationalDigits(text).digits;
-      input.value = formatPhone(d);
-      input.dispatchEvent(new Event('input', {bubbles: true}));
+      input.value = formatPhone(nationalDigits(text));
+      input.dispatchEvent(new Event('input', { bubbles: true }));
     });
   }
 
@@ -652,27 +604,33 @@
     field.classList.toggle('wpcf7-not-valid', invalid);
   }
 
-  function initForms() {
-    var endpoint = '';
+  /* Заявки уходят на send.php, который пересылает их в Telegram */
+  var FORM_ENDPOINT = 'send.php';
 
+  function initForms() {
     qsa('form').forEach(function (form) {
       var nameInput = qs('input[name="username"]', form);
       var phoneInput = qs('input[name="phone"]', form);
       var agree = qs('input[name="personal-data-acceptance"]', form);
       var acceptance = qs('.wpcf7-acceptance', form);
       var output = qs('.wpcf7-response-output', form);
+      var button = qs('button[type="submit"]', form);
 
-      if (phoneInput) {
-        initPhoneMask(phoneInput);
-        phoneInput.addEventListener('input', function () {
-          setInvalid(phoneInput, false);
-        });
-      }
-      if (nameInput) {
-        nameInput.addEventListener('input', function () {
-          setInvalid(nameInput, false);
-        });
-      }
+      if (!nameInput || !phoneInput) { return; }
+
+      // скрытое поле-ловушка для ботов
+      var trap = doc.createElement('input');
+      trap.type = 'text';
+      trap.name = 'website';
+      trap.tabIndex = -1;
+      trap.autocomplete = 'off';
+      trap.setAttribute('aria-hidden', 'true');
+      trap.style.cssText = 'position:absolute;left:-9999px;opacity:0;height:0;width:0';
+      form.appendChild(trap);
+
+      initPhoneMask(phoneInput);
+      phoneInput.addEventListener('input', function () { setInvalid(phoneInput, false); });
+      nameInput.addEventListener('input', function () { setInvalid(nameInput, false); });
       if (agree && acceptance) {
         agree.addEventListener('change', function () {
           acceptance.classList.toggle('wpcf7-not-valid', !agree.checked);
@@ -681,9 +639,7 @@
 
       function message(text, state) {
         form.classList.remove('sent', 'failed');
-        if (state) {
-          form.classList.add(state);
-        }
+        if (state) { form.classList.add(state); }
         if (output) {
           output.textContent = text;
           output.style.display = text ? 'block' : '';
@@ -693,48 +649,40 @@
       form.addEventListener('submit', function (e) {
         e.preventDefault();
 
-        var okName = !nameInput || nameInput.value.trim().length >= 2;
-        var okPhone = !phoneInput || nationalDigits(phoneInput.value).digits.length === 10;
+        var digits = nationalDigits(phoneInput.value);
+        var okName = nameInput.value.trim().length >= 2;
+        var okPhone = digits.length === 10;
         var okAgree = !agree || agree.checked;
 
-        if (nameInput) {
-          setInvalid(nameInput, !okName);
-        }
-        if (phoneInput) {
-          setInvalid(phoneInput, !okPhone);
-        }
-        if (acceptance) {
-          acceptance.classList.toggle('wpcf7-not-valid', !okAgree);
-        }
+        setInvalid(nameInput, !okName);
+        setInvalid(phoneInput, !okPhone);
+        if (acceptance) { acceptance.classList.toggle('wpcf7-not-valid', !okAgree); }
 
         if (!okName || !okPhone || !okAgree) {
           message('Проверьте правильность заполнения полей.', 'failed');
-          var firstBad = !okName ? nameInput : (!okPhone ? phoneInput : agree);
-          if (firstBad) {
-            firstBad.focus();
-          }
+          (!okName ? nameInput : (!okPhone ? phoneInput : agree)).focus();
           return;
         }
 
         var data = new FormData(form);
-        var phone = '+7' + nationalDigits(phoneInput ? phoneInput.value : '').digits;
-        data.set('phone', phone);
+        data.set('phone', PREFIX + digits);
+        data.set('page', location.href);
 
-        var request = endpoint
-            ? fetch(endpoint, {method: 'POST', body: data})
-            : Promise.resolve();
+        if (button) { button.disabled = true; }
+        message('Отправляем…', '');
 
-        request.then(function () {
-          message('Спасибо! Заявка отправлена, мы свяжемся с вами в ближайшее время.', 'sent');
-          if (nameInput) {
+        fetch(FORM_ENDPOINT, { method: 'POST', body: data })
+          .then(function (r) { return r.json(); })
+          .then(function (res) {
+            if (!res.ok) { throw new Error(); }
+            message('Спасибо! Заявка отправлена, мы свяжемся с вами в ближайшее время.', 'sent');
             nameInput.value = '';
-          }
-          if (phoneInput) {
             phoneInput.value = '';
-          }
-        }).catch(function () {
-          message('Не удалось отправить заявку. Попробуйте ещё раз.', 'failed');
-        });
+          })
+          .catch(function () {
+            message('Не удалось отправить заявку. Позвоните нам: +38 068 024-00-24', 'failed');
+          })
+          .then(function () { if (button) { button.disabled = false; } });
       });
     });
   }

@@ -574,7 +574,7 @@ template {
 
 .container {
     width: 100%;
-    max-width: 290px;
+    max-width: 310px;
     margin-right: auto;
     margin-left: auto;
     position: relative;
@@ -583,6 +583,9 @@ template {
     box-sizing: content-box;
 }
 
+footer .dropdown-toggle .svg-icon{
+    display: flex;
+}
 .row {
     margin-left: -15px;
     margin-right: -15px;
@@ -599,6 +602,7 @@ template {
 .row.no-gutters {
     margin-right: 0;
     margin-left: 0;
+    justify-content: space-between;
 }
 
 .row.no-gutters > .col,
@@ -713,8 +717,16 @@ template {
     }
 
     .container {
-        max-width: 690px;
+        max-width: 750px;
+        padding: 0 16px;
     }
+    .footer-menu {
+        padding: 0 15px;
+    }
+    .footer-menu-flex {
+        gap: 30px;
+    }
+
 }
 
 @media only screen and (min-width: 1230px) {
@@ -786,6 +798,11 @@ template {
 
     .container {
         max-width: 1170px;
+    }
+    .footer-menu-flex{
+        display: flex;
+        align-items: flex-start;
+        gap: 30px;
     }
 }
 
@@ -1015,6 +1032,7 @@ svg {
 .site-brand .custom-logo {
     max-width: 100%;
     height: auto;
+    width: 100%;
 }
 
 .media {
@@ -1718,6 +1736,9 @@ input[type=submit].btn-bordered:active {
 .collapsible .collapsible-header:hover {
     color: #f60;
 }
+.footer-menu {
+    padding: 15px;
+}
 
 .collapsible .collapsible-header:hover .svg-icon {
     -webkit-transform: rotateX(180deg);
@@ -1843,7 +1864,7 @@ input[type=submit].btn-bordered:active {
 
 .dropdown .dropdown-menu li {
     line-height: normal;
-    padding: 0 10px;
+    padding: 0 10px 0 20px;
 }
 
 .dropdown .dropdown-menu li img,
@@ -1885,7 +1906,12 @@ input[type=submit].btn-bordered:active {
     flex-direction: column;
     gap: 10px;
 }
-
+address .dropdown-toggle{
+    margin-bottom: 11px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
 .dropdown.dropdown-phones.active .dropdown-toggle {
     background: #fff;
     box-shadow: 0 10px 15px rgba(0, 0, 0, 0.15);
@@ -2374,6 +2400,14 @@ input[type=submit].btn-bordered:active {
     .navbar.active {
         max-height: 9999px;
     }
+}
+
+
+
+.footer-social{
+    display: flex;
+    align-items: center;
+    gap: 6px;
 }
 
 .primary-menu ul.nav {
@@ -4792,10 +4826,9 @@ fieldset legend {
 .site-header .topbar .col-cities .dropdown-cities .city-name {
     font-size: 0.625rem;
     font-weight: 700;
-    letter-spacing: 1px;
+    letter-spacing: 3px;
     text-transform: uppercase;
 }
-
 
 
 
@@ -4804,11 +4837,12 @@ fieldset legend {
     align-items: center;
     justify-content: space-between;
     width: 100%;
-    padding: 8px 14px;
+    max-width: 200px;
+    padding: 7px 12px;
     color: #ffffff;
     text-decoration: none;
-    font-size: 16px;
-    font-weight: 400;
+    font-size: 18px!important;
+    font-weight: 500;
     transition: opacity 0.2s ease;
     box-sizing: border-box;
 }
@@ -4828,8 +4862,8 @@ fieldset legend {
 }
 
 .social-btn svg {
-    width: 30px;
-    height: 30px;
+    width: 26px;
+    height: 26px;
     flex-shrink: 0;
 }
 
@@ -4842,7 +4876,7 @@ fieldset legend {
 
 .site-header .topbar .col-cities .dropdown-cities .dropdown-toggle .svg-icon {
     width: 11px;
-    height: 16px;
+    height: 12px;
 }
 
 .site-header .navbar {
@@ -4854,7 +4888,11 @@ fieldset legend {
     padding: 1rem 0;
     margin-top: -4px;
 }
-
+.flex-cent {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
 .site-header .mobile-bottombar .phones-calc .dropdown-phones {
     margin-right: 6px;
 }
@@ -4882,12 +4920,16 @@ fieldset legend {
         -ms-flex-pack: justify;
         -webkit-justify-content: space-between;
         justify-content: space-between;
+        gap: 11px;
     }
-
+    .site-header .topbar .col-cities .dropdown-cities .city-name{
+        letter-spacing: 1px;
+    }
     .site-header .navbar .lang-switcher {
         padding-top: 1rem;
         text-align: right;
     }
+
 }
 
 @media only screen and (min-width: 768px) {
@@ -4896,14 +4938,24 @@ fieldset legend {
     }
 
     .site-header .topbar .col-cities {
-        padding-right: 1.5rem;
+        padding-right: 1.0rem;
         text-align: right;
     }
+    .flex-cent {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-direction: unset;
+        margin-top: 0;
 
-    .site-header .topbar .col-cities .dropdown-cities .city-name {
-        font-size: 0.75rem;
     }
-
+    .site-header .topbar .col-cities .dropdown-cities .city-name {
+        font-size: 0.80rem;
+    }
+    .site-header .topbar .col-cities .dropdown-cities .city-name {
+        letter-spacing: 1px;
+    }
     .site-header .topbar .col-cities .dropdown-cities .dropdown-toggle .label {
         font-size: 0.75rem;
         letter-spacing: 1px;
@@ -4940,7 +4992,7 @@ fieldset legend {
     }
 
     .site-header .navbar {
-        margin-top: -9px;
+        margin-top: -5px;
         border-top-width: 2px;
         border-bottom: 2px solid rgba(108, 123, 138, 0.1);
     }
@@ -5011,7 +5063,7 @@ fieldset legend {
     .site-header .topbar .col-phones .phones-calc .dropdown-phones .dropdown-menu li a,
     .site-header .topbar .col-phones .phones-calc .dropdown-phones .dropdown-toggle {
         padding: 0.75rem 1.25rem;
-        font-size: 1.3rem;
+        font-size: 1.5rem;
         line-height: 1;
     }
 
@@ -5178,6 +5230,11 @@ fieldset legend {
     font-weight: 500;
     border-bottom-color: rgba(255, 255, 255, 0.5);
 }
+.city-name{
+    font-size: 1.25rem;
+    font-weight: 500;
+
+}
 
 .site-footer .footer-top .col-city .cities-phones .dropdown-cities .dropdown-menu {
     margin-top: 0.5rem;
@@ -5279,6 +5336,9 @@ fieldset legend {
         -webkit-justify-content: space-between;
         justify-content: space-between;
     }
+    .site-footer .footer-top .col-city .cities-phones .phones-list {
+        text-align: left;
+    }
 }
 
 @media only screen and (min-width: 768px) {
@@ -5294,11 +5354,13 @@ fieldset legend {
     }
 
     .site-footer .footer-widgets .widget .widget-title {
-        min-height: 44px;
+        min-height: 30px;
         margin-bottom: 1.25rem;
         font-size: 0.875rem;
     }
-
+    footer .social-btn {
+        max-width: 147px;
+    }
     .site-footer .footer-widgets .widget .menu li {
         margin-bottom: 10px;
     }
@@ -5354,6 +5416,7 @@ fieldset legend {
         -webkit-align-items: center;
         -ms-flex-align: center;
         align-items: center;
+        justify-content: space-between;
     }
 
     .site-footer .footer-bottom .col-developer {
@@ -5383,8 +5446,8 @@ fieldset legend {
     }
 
     .site-footer .footer-widgets .widget .widget-title {
-        min-height: 47px;
-        margin-bottom: 1.3rem;
+        min-height: 33px;
+        margin-bottom: 0.8rem;
     }
 
     .site-footer .footer-top .col-site-brand {
@@ -5763,7 +5826,7 @@ fieldset legend {
 
 @media screen and (min-width: 768px) {
     .section-hero .image-background {
-        background-image: url("../image/uborka_office_background-1.webp");
+        background-image: url("../image/uborka-office.webp");
     }
 }
 
