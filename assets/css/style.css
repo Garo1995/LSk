@@ -3395,7 +3395,10 @@ address .dropdown-toggle{
     max-width: 100%;
     height: auto;
 }
-
+.section-guarantees .text{
+    position: relative;
+    z-index: 2;
+}
 @media only screen and (max-width: 767.98px) {
     .section.section-guarantees {
         padding-bottom: 0;
