@@ -5022,12 +5022,7 @@ footer .social-btn{
     flex-shrink: 0;
 }
 
-.reliable-cleaning{
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: flex-start;
-}
+
 
 .site-header .topbar .col-cities .dropdown-cities .dropdown-toggle .label {
     font-size: 0.625rem;

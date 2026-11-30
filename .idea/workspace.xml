@@ -4,7 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="00a663bf-e2e0-4a94-a542-f1ad628128d3" name="Changes" comment="hjhj">
+    <list default="true" id="00a663bf-e2e0-4a94-a542-f1ad628128d3" name="Changes" comment="fgfgfg">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/assets/css/style.css" beforeDir="false" afterPath="$PROJECT_DIR$/assets/css/style.css" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/index.html" afterDir="false" />
@@ -80,7 +80,7 @@
       <workItem from="1795768849518" duration="14010000" />
       <workItem from="1795863499800" duration="13572000" />
       <workItem from="1795943684292" duration="7063000" />
-      <workItem from="1796020885508" duration="19791000" />
+      <workItem from="1796020885508" duration="20665000" />
     </task>
     <task id="LOCAL-00001" summary="add">
       <option name="closed" value="true" />
@@ -154,7 +154,15 @@
       <option name="project" value="LOCAL" />
       <updated>1796030588290</updated>
     </task>
-    <option name="localTasksCounter" value="10" />
+    <task id="LOCAL-00010" summary="fgfgfg">
+      <option name="closed" value="true" />
+      <created>1796062322155</created>
+      <option name="number" value="00010" />
+      <option name="presentableId" value="LOCAL-00010" />
+      <option name="project" value="LOCAL" />
+      <updated>1796062322155</updated>
+    </task>
+    <option name="localTasksCounter" value="11" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -170,6 +178,7 @@
     <MESSAGE value="hjhjh" />
     <MESSAGE value="hjhjewrh" />
     <MESSAGE value="hjhj" />
-    <option name="LAST_COMMIT_MESSAGE" value="hjhj" />
+    <MESSAGE value="fgfgfg" />
+    <option name="LAST_COMMIT_MESSAGE" value="fgfgfg" />
   </component>
 </project>
