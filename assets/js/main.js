@@ -217,6 +217,25 @@
 
   /* ---------- Modal windows ---------- */
 
+  var CLOSE_ICON =
+      '<svg class="svg-icon svg-icon-close" aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+      '<path d="M8.23849 7.00015L13.744 1.49459C14.0861 1.15283 14.0861 0.598303 13.744 0.256541C13.402 -0.0855136 12.848 -0.0855136 12.506 0.256541L7.00044 5.7621L1.49459 0.256541C1.15254 -0.0855136 0.598595 -0.0855136 0.256541 0.256541C-0.0855136 0.598303 -0.0855136 1.15283 0.256541 1.49459L5.76239 7.00015L0.256541 12.5057C-0.0855136 12.8475 -0.0855136 13.402 0.256541 13.7438C0.427568 13.9145 0.651713 14 0.875565 14C1.09942 14 1.32356 13.9145 1.49459 13.7435L7.00044 8.2379L12.506 13.7435C12.677 13.9145 12.9012 14 13.125 14C13.3489 14 13.573 13.9145 13.744 13.7435C14.0861 13.4017 14.0861 12.8472 13.744 12.5054L8.23849 7.00015Z" fill="white"/>' +
+      '</svg>';
+
+  function addCloseButton(modal) {
+    var box = qs('.modal-dialog', modal) || modal;
+    if (qs('.fancybox-close-small', box)) {
+      return;
+    }
+    var button = doc.createElement('button');
+    button.type = 'button';
+    button.className = 'fancybox-button fancybox-close-small';
+    button.setAttribute('data-fancybox-close', '');
+    button.title = 'Закрыть';
+    button.innerHTML = CLOSE_ICON;
+    box.appendChild(button);
+  }
+
   function initModals() {
     var current = null;
 
@@ -247,23 +266,22 @@
       var scrollbar = window.innerWidth - doc.documentElement.clientWidth;
 
       var container = doc.createElement('div');
-      container.className = 'fancybox-container fancybox-is-open fancybox-show-toolbar';
+      container.className = 'fancybox-container fancybox-is-open';
       container.setAttribute('role', 'dialog');
       container.setAttribute('aria-modal', 'true');
       container.innerHTML =
           '<div class="fancybox-bg"></div>' +
           '<div class="fancybox-inner">' +
-          '<div class="fancybox-toolbar">' +
-          '<button type="button" class="fancybox-button fancybox-button--close" title="Закрыть">' +
-          '<svg viewBox="0 0 40 40"><path d="M10,10 L30,30 M30,10 L10,30" stroke="currentColor" stroke-width="3" fill="none"/></svg>' +
-          '</button>' +
-          '</div>' +
           '<div class="fancybox-stage">' +
           '<div class="fancybox-slide fancybox-slide--html fancybox-slide--current">' +
           '<div class="fancybox-content"></div>' +
           '</div>' +
           '</div>' +
           '</div>';
+
+      addCloseButton(source);
+
+      qs('.fancybox-slide', container).style.paddingTop = '60px';
 
       var home = source.parentNode;
       qs('.fancybox-content', container).appendChild(source);
@@ -277,7 +295,7 @@
       }
 
       container.addEventListener('click', function (e) {
-        if (e.target.closest('.fancybox-button--close') ||
+        if (e.target.closest('[data-fancybox-close]') ||
             e.target.classList.contains('fancybox-slide') ||
             e.target.classList.contains('fancybox-bg')) {
           close();
@@ -290,10 +308,17 @@
     qsa('.toggle-modal').forEach(function (trigger) {
       trigger.addEventListener('click', function (e) {
         e.preventDefault();
-        var id = trigger.getAttribute('data-modal');
-        if (id) {
-          open(id);
+        var id = trigger.getAttribute('data-modal') || trigger.getAttribute('data-src') || '';
+        id = id.replace(/^#/, '');
+        if (!id) {
+          return;
         }
+        var source = doc.getElementById(id);
+        var field = source && qs('input[name="stock_id"]', source);
+        if (field) {
+          field.value = trigger.getAttribute('data-stock-id') || '';
+        }
+        open(id);
       });
     });
 
@@ -672,17 +697,17 @@
         message('Отправляем…', '');
 
         fetch(FORM_ENDPOINT, { method: 'POST', body: data })
-          .then(function (r) { return r.json(); })
-          .then(function (res) {
-            if (!res.ok) { throw new Error(); }
-            message('Спасибо! Заявка отправлена, мы свяжемся с вами в ближайшее время.', 'sent');
-            nameInput.value = '';
-            phoneInput.value = '';
-          })
-          .catch(function () {
-            message('Не удалось отправить заявку. Позвоните нам: +38 068 024-00-24', 'failed');
-          })
-          .then(function () { if (button) { button.disabled = false; } });
+            .then(function (r) { return r.json(); })
+            .then(function (res) {
+              if (!res.ok) { throw new Error(); }
+              message('Спасибо! Заявка отправлена, мы свяжемся с вами в ближайшее время.', 'sent');
+              nameInput.value = '';
+              phoneInput.value = '';
+            })
+            .catch(function () {
+              message('Не удалось отправить заявку. Позвоните нам: +38 068 024-00-24', 'failed');
+            })
+            .then(function () { if (button) { button.disabled = false; } });
       });
     });
   }
@@ -705,58 +730,3 @@
     init();
   }
 }());
-
-
-
-
-
-
-
-document.addEventListener('DOMContentLoaded', function () {
-  var modal = document.getElementById('modal-stock-signup');
-  if (!modal) return;
-
-  var dialog = modal.querySelector('.modal-dialog');
-
-  var closeButton = document.createElement('button');
-  closeButton.type = 'button';
-  closeButton.className = 'popup-close';
-  closeButton.setAttribute('aria-label', 'Закрыть');
-  closeButton.textContent = '×';
-  dialog.appendChild(closeButton);
-
-  function openModal(stockId) {
-    var field = modal.querySelector('input[name="stock_id"]');
-    if (field) field.value = stockId || '';
-    modal.classList.add('is-open');
-    document.body.style.overflow = 'hidden';
-  }
-
-  function closeModal() {
-    modal.classList.remove('is-open');
-    document.body.style.overflow = '';
-  }
-
-  document.addEventListener('click', function (event) {
-    var button = event.target.closest('.toggle-modal[data-src="#modal-stock-signup"]');
-    if (button) {
-      event.preventDefault();
-      openModal(button.getAttribute('data-stock-id'));
-    } else if (event.target === modal || event.target === closeButton) {
-      closeModal();
-    }
-  });
-
-  document.addEventListener('keydown', function (event) {
-    if (event.key === 'Escape') closeModal();
-  });
-});
-
-
-
-
-
-
-
-
-
