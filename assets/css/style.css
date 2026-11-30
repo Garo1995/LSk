@@ -1,3 +1,5 @@
+@import "./global.css";
+
 body.compensate-for-scrollbar {
     overflow: hidden;
 }
@@ -622,18 +624,7 @@ footer .dropdown-toggle .svg-icon{
     position: relative;
 }
 
-.col-lg-2,
-.col-lg-3,
-.col-lg-4,
-.col-lg-5,
-.col-lg-6,
-.col-lg-7,
-.col-md-3,
-.col-md-4,
-.col-md-5,
-.col-md-6,
-.col-md-7,
-.col-sm-6 {
+.col-lg-1, .col-lg-10, .col-lg-11, .col-lg-12, .col-lg-2, .col-lg-3, .col-lg-4, .col-lg-5, .col-lg-6, .col-lg-7, .col-lg-8, .col-lg-9, .col-md-1, .col-md-10, .col-md-11, .col-md-12, .col-md-2, .col-md-3, .col-md-4, .col-md-5, .col-md-6, .col-md-7, .col-md-8, .col-md-9, .col-sm-1, .col-sm-10, .col-sm-11, .col-sm-12, .col-sm-2, .col-sm-3, .col-sm-4, .col-sm-5, .col-sm-6, .col-sm-7, .col-sm-8, .col-sm-9, .col-xl-1, .col-xl-10, .col-xl-11, .col-xl-12, .col-xl-2, .col-xl-3, .col-xl-4, .col-xl-5, .col-xl-6, .col-xl-7, .col-xl-8, .col-xl-9, .col-xs-1, .col-xs-10, .col-xs-11, .col-xs-12, .col-xs-2, .col-xs-3, .col-xs-4, .col-xs-5, .col-xs-6, .col-xs-7, .col-xs-8, .col-xs-9  {
     width: 100%;
     min-height: 1px;
     position: relative;
@@ -651,6 +642,50 @@ footer .dropdown-toggle .svg-icon{
 }
 
 @media only screen and (min-width: 768px) {
+    .col-md-12 {
+        -webkit-box-flex: 0;
+        -moz-box-flex: 0;
+        -webkit-flex: 0 0 100%;
+        -ms-flex: 0 0 100%;
+        flex: 0 0 100%;
+        max-width: 100%
+    }
+
+    .col-md-11 {
+        -webkit-box-flex: 0;
+        -moz-box-flex: 0;
+        -webkit-flex: 0 0 91.66666666666666%;
+        -ms-flex: 0 0 91.66666666666666%;
+        flex: 0 0 91.66666666666666%;
+        max-width: 91.66666667%
+    }
+
+    .col-md-10 {
+        -webkit-box-flex: 0;
+        -moz-box-flex: 0;
+        -webkit-flex: 0 0 83.33333333333334%;
+        -ms-flex: 0 0 83.33333333333334%;
+        flex: 0 0 83.33333333333334%;
+        max-width: 83.33333333%
+    }
+
+    .col-md-9 {
+        -webkit-box-flex: 0;
+        -moz-box-flex: 0;
+        -webkit-flex: 0 0 75%;
+        -ms-flex: 0 0 75%;
+        flex: 0 0 75%;
+        max-width: 75%
+    }
+
+    .col-md-8 {
+        -webkit-box-flex: 0;
+        -moz-box-flex: 0;
+        -webkit-flex: 0 0 66.66666666666666%;
+        -ms-flex: 0 0 66.66666666666666%;
+        flex: 0 0 66.66666666666666%;
+        max-width: 66.66666667%
+    }
     .col-md-7 {
         -webkit-box-flex: 0;
         -moz-box-flex: 0;
@@ -730,6 +765,53 @@ footer .dropdown-toggle .svg-icon{
 }
 
 @media only screen and (min-width: 1230px) {
+
+    .col-lg-12 {
+        -webkit-box-flex: 0;
+        -moz-box-flex: 0;
+        -webkit-flex: 0 0 100%;
+        -ms-flex: 0 0 100%;
+        flex: 0 0 100%;
+        max-width: 100%
+    }
+
+    .col-lg-11 {
+        -webkit-box-flex: 0;
+        -moz-box-flex: 0;
+        -webkit-flex: 0 0 91.66666666666666%;
+        -ms-flex: 0 0 91.66666666666666%;
+        flex: 0 0 91.66666666666666%;
+        max-width: 91.66666667%
+    }
+
+    .col-lg-10 {
+        -webkit-box-flex: 0;
+        -moz-box-flex: 0;
+        -webkit-flex: 0 0 83.33333333333334%;
+        -ms-flex: 0 0 83.33333333333334%;
+        flex: 0 0 83.33333333333334%;
+        max-width: 83.33333333%
+    }
+
+    .col-lg-9 {
+        -webkit-box-flex: 0;
+        -moz-box-flex: 0;
+        -webkit-flex: 0 0 75%;
+        -ms-flex: 0 0 75%;
+        flex: 0 0 75%;
+        max-width: 75%
+    }
+
+    .col-lg-8 {
+        -webkit-box-flex: 0;
+        -moz-box-flex: 0;
+        -webkit-flex: 0 0 66.66666666666666%;
+        -ms-flex: 0 0 66.66666666666666%;
+        flex: 0 0 66.66666666666666%;
+        max-width: 66.66666667%
+    }
+
+
     .col-lg-7 {
         -webkit-box-flex: 0;
         -moz-box-flex: 0;
@@ -2407,7 +2489,7 @@ address .dropdown-toggle{
 .footer-social{
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 8px;
 }
 
 .primary-menu ul.nav {
@@ -4841,10 +4923,13 @@ fieldset legend {
     padding: 7px 12px;
     color: #ffffff;
     text-decoration: none;
-    font-size: 18px!important;
+    font-size: 16px!important;
     font-weight: 500;
     transition: opacity 0.2s ease;
     box-sizing: border-box;
+    border-radius: 24px;
+    border: unset!important;
+
 }
 .social-btn span{
     color: #ffffff;
@@ -4852,7 +4937,14 @@ fieldset legend {
 .social-btn:hover {
     opacity: 0.9;
 }
-
+.social-btn:hover{
+    border: unset!important;
+    box-shadow: 0 8px 20px rgba(255, 255, 255, 0.15);
+    transition: box-shadow 0.3s ease;
+}
+.social-btn:focus{
+    border: unset!important;
+}
 .btn-max {
     background: linear-gradient(100deg, #32C5F4 0%, #4A38F5 55%, #8E2DE2 100%);
 }
@@ -4862,8 +4954,8 @@ fieldset legend {
 }
 
 .social-btn svg {
-    width: 26px;
-    height: 26px;
+    width: 22px;
+    height: 22px;
     flex-shrink: 0;
 }
 
@@ -5525,17 +5617,27 @@ fieldset legend {
 
 .entry-content table td,
 .entry-content table th {
-    padding: 0.5rem;
-    border: 1px solid rgba(108, 123, 138, 0.75);
+    padding: 0.5rem 1rem;
     vertical-align: top;
+
 }
 
-.entry-content table th {
-    text-align: center;
-}
-
-.entry-content table td {
+.entry-content table th:first-child {
     text-align: left;
+}
+
+.entry-content table td:last-child,
+.entry-content table th:last-child {
+    text-align: right;
+    border: 1px solid #ddd;
+}
+.entry-content table td{
+    padding: 10px; border: 1px solid #ddd;
+}
+
+.entry-content thead tr:nth-child(odd){
+    background-color: #f2f2f2;
+    border: unset;
 }
 
 @media only screen and (min-width: 768px) {

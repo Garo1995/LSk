@@ -705,3 +705,58 @@
     init();
   }
 }());
+
+
+
+
+
+
+
+document.addEventListener('DOMContentLoaded', function () {
+  var modal = document.getElementById('modal-stock-signup');
+  if (!modal) return;
+
+  var dialog = modal.querySelector('.modal-dialog');
+
+  var closeButton = document.createElement('button');
+  closeButton.type = 'button';
+  closeButton.className = 'popup-close';
+  closeButton.setAttribute('aria-label', 'Закрыть');
+  closeButton.textContent = '×';
+  dialog.appendChild(closeButton);
+
+  function openModal(stockId) {
+    var field = modal.querySelector('input[name="stock_id"]');
+    if (field) field.value = stockId || '';
+    modal.classList.add('is-open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal() {
+    modal.classList.remove('is-open');
+    document.body.style.overflow = '';
+  }
+
+  document.addEventListener('click', function (event) {
+    var button = event.target.closest('.toggle-modal[data-src="#modal-stock-signup"]');
+    if (button) {
+      event.preventDefault();
+      openModal(button.getAttribute('data-stock-id'));
+    } else if (event.target === modal || event.target === closeButton) {
+      closeModal();
+    }
+  });
+
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape') closeModal();
+  });
+});
+
+
+
+
+
+
+
+
+
