@@ -4,10 +4,8 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="00a663bf-e2e0-4a94-a542-f1ad628128d3" name="Changes" comment="fgfdfdf">
+    <list default="true" id="00a663bf-e2e0-4a94-a542-f1ad628128d3" name="Changes" comment="fgf">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/assets/css/calculator.css" beforeDir="false" afterPath="$PROJECT_DIR$/assets/css/calculator.css" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/calculator.html" beforeDir="false" afterPath="$PROJECT_DIR$/calculator.html" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -82,7 +80,7 @@
       <workItem from="1795943684292" duration="7063000" />
       <workItem from="1796020885508" duration="22610000" />
       <workItem from="1796111530214" duration="13350000" />
-      <workItem from="1796149754302" duration="4792000" />
+      <workItem from="1796149754302" duration="6129000" />
     </task>
     <task id="LOCAL-00001" summary="add">
       <option name="closed" value="true" />
@@ -188,7 +186,15 @@
       <option name="project" value="LOCAL" />
       <updated>1796131900774</updated>
     </task>
-    <option name="localTasksCounter" value="14" />
+    <task id="LOCAL-00014" summary="fgf">
+      <option name="closed" value="true" />
+      <created>1796156213422</created>
+      <option name="number" value="00014" />
+      <option name="presentableId" value="LOCAL-00014" />
+      <option name="project" value="LOCAL" />
+      <updated>1796156213423</updated>
+    </task>
+    <option name="localTasksCounter" value="15" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -206,8 +212,8 @@
     <MESSAGE value="hjhj" />
     <MESSAGE value="fgfgfg" />
     <MESSAGE value="fgfger" />
-    <MESSAGE value="fgf" />
     <MESSAGE value="fgfdfdf" />
-    <option name="LAST_COMMIT_MESSAGE" value="fgfdfdf" />
+    <MESSAGE value="fgf" />
+    <option name="LAST_COMMIT_MESSAGE" value="fgf" />
   </component>
 </project>
