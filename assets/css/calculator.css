@@ -470,7 +470,6 @@
         width: 25px;
         height: 25px
     }
-}
     small.price {
         margin-top: 4px;
         font-size: .70rem;
@@ -1317,9 +1316,6 @@ fieldset legend {
     height: 12px
 }
 
-.calc-sidebar .selected-params {
-    margin-left: 5px
-}
 
 .calc-sidebar .selected-params .item {
     display: -webkit-box;
@@ -1386,7 +1382,12 @@ fieldset legend {
     font-weight: 600;
     line-height: normal
 }
-
+.calc-sidebar .calc-selected-add-params ul{
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 8px;
+}
 .calc-sidebar .calc-total {
     border-top: 0.5px dashed rgba(0, 0, 0, 0.5);
     padding-top: 1.25rem;
@@ -1706,6 +1707,35 @@ small.price {
     color: #f60
 }
 
+
+
+.calc-sidebar .item.item-list { display: block; }
+.calc-sidebar .item-list .receipt-line {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    width: 100%;
+}
+.calc-sidebar .item-list .receipt-line .name { flex: 0 1 auto; }
+.calc-sidebar .item-list .receipt-line .dots {
+    flex: 1 1 auto;
+    min-width: 12px;
+    border-bottom: 1px dotted currentColor;
+    opacity: .55;
+}
+.calc-sidebar .item-list .receipt-line .value {
+    flex: 0 0 auto;
+    white-space: nowrap;
+}
+.calc-sidebar .calc-total .min-note {
+    color: #ff6600;
+    font-weight: 600;
+}
+.calc-sidebar .calc-total .total-wrapper .from { display: none; }
+
+
+
+
 .selected-params {
     list-style: none;
     margin: 0;
@@ -1928,7 +1958,9 @@ small.price {
     flex-direction: column;
     align-items: stretch
 }
-
+.calc-sidebar .selected-params {
+    margin-left: 5px;
+}
 .calc-sidebar .calc-selected-params .selected-params .item.item-list .name {
     display: block;
     flex: 0 0 auto;
