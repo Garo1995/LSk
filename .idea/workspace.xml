@@ -4,8 +4,13 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="00a663bf-e2e0-4a94-a542-f1ad628128d3" name="Changes" comment="fgf">
+    <list default="true" id="00a663bf-e2e0-4a94-a542-f1ad628128d3" name="Changes" comment="fgferer">
+      <change afterPath="$PROJECT_DIR$/kliningovye-uslugi.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/css/style.css" beforeDir="false" afterPath="$PROJECT_DIR$/assets/css/style.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/blog.html" beforeDir="false" afterPath="$PROJECT_DIR$/blog.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/generalnaya-uborka.html" beforeDir="false" afterPath="$PROJECT_DIR$/generalnaya-uborka.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/stock.html" beforeDir="false" afterPath="$PROJECT_DIR$/stock.html" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -80,7 +85,9 @@
       <workItem from="1795943684292" duration="7063000" />
       <workItem from="1796020885508" duration="22610000" />
       <workItem from="1796111530214" duration="13350000" />
-      <workItem from="1796149754302" duration="6129000" />
+      <workItem from="1796149754302" duration="6637000" />
+      <workItem from="1796220511064" duration="2070000" />
+      <workItem from="1796281360406" duration="7831000" />
     </task>
     <task id="LOCAL-00001" summary="add">
       <option name="closed" value="true" />
@@ -194,7 +201,23 @@
       <option name="project" value="LOCAL" />
       <updated>1796156213423</updated>
     </task>
-    <option name="localTasksCounter" value="15" />
+    <task id="LOCAL-00015" summary="fgfer">
+      <option name="closed" value="true" />
+      <created>1796157743832</created>
+      <option name="number" value="00015" />
+      <option name="presentableId" value="LOCAL-00015" />
+      <option name="project" value="LOCAL" />
+      <updated>1796157743832</updated>
+    </task>
+    <task id="LOCAL-00016" summary="fgferer">
+      <option name="closed" value="true" />
+      <created>1796157868012</created>
+      <option name="number" value="00016" />
+      <option name="presentableId" value="LOCAL-00016" />
+      <option name="project" value="LOCAL" />
+      <updated>1796157868012</updated>
+    </task>
+    <option name="localTasksCounter" value="17" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -214,6 +237,8 @@
     <MESSAGE value="fgfger" />
     <MESSAGE value="fgfdfdf" />
     <MESSAGE value="fgf" />
-    <option name="LAST_COMMIT_MESSAGE" value="fgf" />
+    <MESSAGE value="fgfer" />
+    <MESSAGE value="fgferer" />
+    <option name="LAST_COMMIT_MESSAGE" value="fgferer" />
   </component>
 </project>
