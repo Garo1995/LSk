@@ -4,10 +4,24 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="00a663bf-e2e0-4a94-a542-f1ad628128d3" name="Changes" comment="erf">
+    <list default="true" id="00a663bf-e2e0-4a94-a542-f1ad628128d3" name="Changes" comment="erfert">
+      <change afterPath="$PROJECT_DIR$/assets/css/service.css" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/uborka-dvuhkomnatnoj-kvartiry.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/uborka-kvartir.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/uborka-odnokomnatnoj-kvartiry.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/uborka-tryohkomnatnoj-kvartiry.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/assets/css/global.css" beforeDir="false" afterPath="$PROJECT_DIR$/assets/css/global.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/assets/css/style.css" beforeDir="false" afterPath="$PROJECT_DIR$/assets/css/style.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/blog.html" beforeDir="false" afterPath="$PROJECT_DIR$/blog.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/calculator.html" beforeDir="false" afterPath="$PROJECT_DIR$/calculator.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/chistka-vanny.html" beforeDir="false" afterPath="$PROJECT_DIR$/chistka-vanny.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/generalnaya-uborka.html" beforeDir="false" afterPath="$PROJECT_DIR$/generalnaya-uborka.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/index.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/kliningovye-uslugi.html" beforeDir="false" afterPath="$PROJECT_DIR$/kliningovye-uslugi.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/politika-cookies.html" beforeDir="false" afterPath="$PROJECT_DIR$/politika-cookies.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/politika-konfidenczialnosti.html" beforeDir="false" afterPath="$PROJECT_DIR$/politika-konfidenczialnosti.html" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/stock.html" beforeDir="false" afterPath="$PROJECT_DIR$/stock.html" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -84,7 +98,13 @@
       <workItem from="1796111530214" duration="13350000" />
       <workItem from="1796149754302" duration="6637000" />
       <workItem from="1796220511064" duration="2070000" />
-      <workItem from="1796281360406" duration="13702000" />
+      <workItem from="1796281360406" duration="19916000" />
+      <workItem from="1796393822209" duration="406000" />
+      <workItem from="1796415051692" duration="2464000" />
+      <workItem from="1796493190924" duration="3757000" />
+      <workItem from="1796633276418" duration="3047000" />
+      <workItem from="1796712514015" duration="23999000" />
+      <workItem from="1796790721133" duration="6136000" />
     </task>
     <task id="LOCAL-00001" summary="add">
       <option name="closed" value="true" />
@@ -230,7 +250,15 @@
       <option name="project" value="LOCAL" />
       <updated>1796295477910</updated>
     </task>
-    <option name="localTasksCounter" value="19" />
+    <task id="LOCAL-00019" summary="erfert">
+      <option name="closed" value="true" />
+      <created>1796312894632</created>
+      <option name="number" value="00019" />
+      <option name="presentableId" value="LOCAL-00019" />
+      <option name="project" value="LOCAL" />
+      <updated>1796312894632</updated>
+    </task>
+    <option name="localTasksCounter" value="20" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -253,6 +281,7 @@
     <MESSAGE value="fgferer" />
     <MESSAGE value="fgf" />
     <MESSAGE value="erf" />
-    <option name="LAST_COMMIT_MESSAGE" value="erf" />
+    <MESSAGE value="erfert" />
+    <option name="LAST_COMMIT_MESSAGE" value="erfert" />
   </component>
 </project>

@@ -86,11 +86,6 @@
     var closeTimer = null;
 
     function closeSiblings(item) {
-      qsa(':scope > .sub-menu > li.dropit-open, :scope > ul > li.dropit-open', item.parentNode.parentNode).forEach(function (other) {
-        if (other !== item) {
-          closeBranch(other);
-        }
-      });
       Array.prototype.forEach.call(item.parentNode.children, function (other) {
         if (other !== item && other.classList.contains('dropit-open')) {
           closeBranch(other);
@@ -121,12 +116,24 @@
 
       if (link) {
         link.addEventListener('click', function (e) {
-          e.preventDefault();
-          if (item.classList.contains('dropit-open')) {
-            closeBranch(item);
-          } else {
-            openItem(item);
+          // Десктоп: меню открывается по hover, клик = обычный переход по ссылке
+          if (isDesktop()) {
+            return;
           }
+
+          // Мобильные: если ссылка пустая ("#") или подменю закрыто — работает как переключатель
+          var href = link.getAttribute('href');
+          var isDummy = !href || href === '#' || href.indexOf('javascript:') === 0;
+
+          if (isDummy || !item.classList.contains('dropit-open')) {
+            e.preventDefault();
+            if (item.classList.contains('dropit-open')) {
+              closeBranch(item);
+            } else {
+              openItem(item);
+            }
+          }
+          // Если подменю уже открыто и ссылка настоящая — второй тап переходит по ссылке
         });
       }
 

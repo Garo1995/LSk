@@ -3646,7 +3646,7 @@ address .dropdown-toggle{
 
 @media only screen and (min-width: 1230px) {
     .section.section-quality {
-        padding: 8.75rem 0 15rem;
+        padding: 8.75rem 0 10rem;
     }
 
     .section.section-quality .quality-list [class*=col-] {

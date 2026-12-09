@@ -91,17 +91,26 @@
 }
 
 
+.entry-content .text-left td:last-child, .entry-content .text-left th:last-child{
+    text-align: left;
+}
 
 
 .breadcrumbs {
     margin: 1.5rem 0 0;
 }
 
-.breadcrumbs,
+.breadcrumbs{
+    color: #c8c8cf;
+
+}
 .breadcrumbs a {
     color: #c8c8cf;
 }
-
+.text-center tr th,
+.text-center tr td {
+    text-align: center;
+}
 .breadcrumbs .item {
     font-size: 0.5rem;
     font-weight: 700;
